@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing Estratégico · Programa de Aceleração de Marca Pessoal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F4EFE6;
+    --gold: #A8834A;
+    --gold-light: #C9A96E;
+    --gold-pale: rgba(168,131,74,0.09);
+    --dark: #1A1714;
+    --copper: #6B4226;
+    --copper-mid: #8B5A35;
+    --copper-light: #C4875A;
+    --copper-pale: rgba(107,66,38,0.08);
+    --copper-border: rgba(107,66,38,0.22);
+    --mid: #46413B;
+    --soft: #8A8078;
+    --border: rgba(168,131,74,0.18);
+    --input-bg: rgba(255,255,255,0.75);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 8% 6%, rgba(168,131,74,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 92% 94%, rgba(107,66,38,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 28px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .header-eyebrow {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .header h1 em { font-style: italic; color: var(--gold); }
+
+  .header-note {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.85;
+    max-width: 480px;
+    margin: 0 auto;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .divider {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px auto 0;
+    opacity: 0.4;
+  }
+
+  /* CABEÇALHO — DADOS */
+  .dados-header {
+    background: rgba(255,255,255,0.65);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 32px 36px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(4px);
+  }
+
+  .dados-label {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .dados-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .dados-fields .field-full { grid-column: 1 / -1; }
+
+  .field-label {
+    display: block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 7px;
+  }
+
+  .field-label em {
+    font-style: normal;
+    color: rgba(138,128,120,0.6);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-size: 10.5px;
+    margin-left: 5px;
+  }
+
+  .field-input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    padding: 11px 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.25s, background 0.25s;
+    backdrop-filter: blur(3px);
+  }
+
+  .field-input::placeholder { color: rgba(70,65,59,0.28); }
+  .field-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.92); }
+
+  /* BLOCO HD — COBRE */
+  .hd-block {
+    background: linear-gradient(135deg, #5C3318 0%, #7A4828 60%, #6B4226 100%);
+    border-radius: 2px;
+    padding: 32px 36px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hd-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(196,135,90,0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hd-eyebrow {
+    display: block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper-light);
+    margin-bottom: 12px;
+    opacity: 0.85;
+  }
+
+  .hd-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 23px);
+    font-weight: 300;
+    color: rgba(244,239,230,0.95);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+
+  .hd-title em { font-style: italic; color: var(--copper-light); }
+
+  .hd-body {
+    font-size: 13px;
+    color: rgba(244,239,230,0.62);
+    line-height: 1.85;
+    max-width: 520px;
+  }
+
+  .hd-body strong {
+    color: rgba(244,239,230,0.88);
+    font-weight: 400;
+  }
+
+  /* SEÇÕES */
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.5;
+    line-height: 1;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    font-size: 12.5px;
+    color: var(--soft);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    margin-left: 46px;
+    font-style: italic;
+  }
+
+  .section-line {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 24px;
+  }
+
+  /* PERGUNTAS */
+  .question {
+    margin-bottom: 28px;
+  }
+
+  .question-label {
+    font-size: 13.5px;
+    color: var(--dark);
+    line-height: 1.7;
+    margin-bottom: 10px;
+    display: block;
+    font-weight: 400;
+  }
+
+  .question-hint {
+    font-size: 11.5px;
+    color: var(--soft);
+    font-style: italic;
+    display: block;
+    margin-bottom: 10px;
+    margin-top: -4px;
+    line-height: 1.6;
+  }
+
+  /* INPUTS */
+  .input-light {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.25s, background 0.25s;
+    backdrop-filter: blur(4px);
+  }
+
+  .input-light::placeholder { color: rgba(70,65,59,0.28); }
+  .input-light:focus { border-color: var(--gold); background: rgba(255,255,255,0.92); }
+
+  textarea.input-light {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.75;
+  }
+
+  textarea.input-light.tall { min-height: 108px; }
+
+  /* RADIO */
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .radio-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 1px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    transition: border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(3px);
+  }
+
+  .radio-opt:hover { border-color: rgba(168,131,74,0.35); background: rgba(255,255,255,0.88); }
+  .radio-opt input { display: none; }
+
+  .radio-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(168,131,74,0.38);
+    flex-shrink: 0;
+    position: relative;
+    margin-top: 1px;
+    transition: all 0.2s;
+  }
+
+  .radio-opt input:checked + .radio-dot { border-color: var(--gold); background: var(--gold); }
+
+  .radio-opt input:checked + .radio-dot::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  .radio-opt .opt-text { font-size: 13px; color: var(--mid); line-height: 1.5; }
+  .radio-opt:has(input:checked) { border-color: var(--gold); background: var(--gold-pale); }
+  .radio-opt:has(input:checked) .opt-text { color: var(--dark); }
+
+  /* CHECKBOX */
+  .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .check-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 1px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    transition: border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(3px);
+  }
+
+  .check-opt:hover { border-color: rgba(168,131,74,0.35); }
+  .check-opt input { display: none; }
+
+  .check-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    border: 1px solid rgba(168,131,74,0.38);
+    flex-shrink: 0;
+    position: relative;
+    margin-top: 1px;
+    transition: all 0.2s;
+  }
+
+  .check-opt input:checked + .check-box { background: var(--gold); border-color: var(--gold); }
+
+  .check-opt input:checked + .check-box::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 1px;
+    width: 5px;
+    height: 8px;
+    border: 1.5px solid white;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+  }
+
+  .check-opt .opt-text { font-size: 13px; color: var(--mid); line-height: 1.5; }
+  .check-opt:has(input:checked) { border-color: var(--gold); background: var(--gold-pale); }
+  .check-opt:has(input:checked) .opt-text { color: var(--dark); }
+
+  /* BLOCO SIMBÓLICO ESCURO */
+  .dark-wrap {
+    background: linear-gradient(160deg, #3A2415 0%, #2E1C10 60%, #32200E 100%);
+    border-radius: 2px;
+    padding: 36px 40px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dark-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 90% 10%, rgba(196,135,90,0.1) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .dark-wrap .section-title { color: rgba(244,239,230,0.92); }
+  .dark-wrap .section-sub { color: rgba(244,239,230,0.38); }
+  .dark-wrap .section-num { color: var(--gold-light); }
+  .dark-wrap .section-line { background: rgba(168,131,74,0.15); }
+  .dark-wrap .question-label { color: rgba(244,239,230,0.88); font-weight: 300; }
+  .dark-wrap .question-hint { color: rgba(244,239,230,0.38); }
+
+  .dark-wrap .input-light {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(168,131,74,0.2);
+    color: rgba(244,239,230,0.88);
+  }
+
+  .dark-wrap .input-light::placeholder { color: rgba(244,239,230,0.2); }
+  .dark-wrap .input-light:focus { border-color: var(--gold-light); background: rgba(255,255,255,0.09); }
+
+  .dark-wrap .radio-opt {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(168,131,74,0.16);
+  }
+
+  .dark-wrap .radio-opt .opt-text { color: rgba(244,239,230,0.55); }
+  .dark-wrap .radio-opt:hover { background: rgba(255,255,255,0.07); border-color: rgba(168,131,74,0.28); }
+  .dark-wrap .radio-opt:has(input:checked) { background: rgba(168,131,74,0.1); border-color: rgba(168,131,74,0.4); }
+  .dark-wrap .radio-opt:has(input:checked) .opt-text { color: rgba(244,239,230,0.92); }
+  .dark-wrap .radio-opt input:checked + .radio-dot { border-color: var(--gold-light); background: var(--gold-light); }
+
+  .dark-wrap .check-opt {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(168,131,74,0.16);
+  }
+
+  .dark-wrap .check-opt .opt-text { color: rgba(244,239,230,0.55); }
+  .dark-wrap .check-opt:has(input:checked) { background: rgba(168,131,74,0.1); border-color: rgba(168,131,74,0.4); }
+  .dark-wrap .check-opt:has(input:checked) .opt-text { color: rgba(244,239,230,0.92); }
+  .dark-wrap .check-opt input:checked + .check-box { background: var(--gold-light); border-color: var(--gold-light); }
+
+  /* DOIS CAMPOS LADO A LADO */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 520px) {
+    .dados-fields, .two-col { grid-template-columns: 1fr; }
+    .dados-header, .hd-block, .dark-wrap { padding: 26px 20px; }
+    .section-sub { margin-left: 0; }
+  }
+
+  /* ENCERRAMENTO */
+  .closing {
+    text-align: center;
+    padding: 48px 32px;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    backdrop-filter: blur(4px);
+  }
+
+  .closing p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.8vw, 20px);
+    color: var(--mid);
+    line-height: 1.8;
+    max-width: 420px;
+    margin: 0 auto 28px;
+  }
+
+  .submit-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    padding: 16px 48px;
+    border-radius: 1px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+  }
+
+  .submit-btn:hover { background: #8A6A38; transform: translateY(-1px); }
+
+  .submit-note {
+    display: block;
+    font-size: 11px;
+    color: var(--soft);
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="header-eyebrow">Neurodesenvolvendo · Programa de Aceleração de Marca Pessoal</span>
+    <h1>Briefing <em>estratégico</em></h1>
+    <p class="header-note">"Responda com sinceridade. Não existem respostas certas. Este processo foi desenhado para te ajudar a enxergar com clareza sua realidade atual e as potências que ainda estão invisíveis."</p>
+    <div class="divider"></div>
+  </div>
+
+  <!-- DADOS PESSOAIS -->
+  <div class="dados-header">
+    <span class="dados-label">Identificação</span>
+    <div class="dados-fields">
+      <div>
+        <label class="field-label">Nome completo</label>
+        <input class="field-input" type="text" placeholder="Como você prefere ser chamada">
+      </div>
+      <div>
+        <label class="field-label">Especialidade</label>
+        <input class="field-input" type="text" placeholder="Ex: Neuropsicologia, TO, Fono...">
+      </div>
+      <div>
+        <label class="field-label">Data de nascimento</label>
+        <input class="field-input" type="text" placeholder="DD/MM/AAAA">
+      </div>
+      <div>
+        <label class="field-label">Hora de nascimento <em>consulte sua certidão se precisar</em></label>
+        <input class="field-input" type="text" placeholder="Ex: 14h30 ou aproximada">
+      </div>
+      <div class="field-full">
+        <label class="field-label">Local de nascimento</label>
+        <input class="field-input" type="text" placeholder="Cidade, Estado, País">
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO HD COBRE -->
+  <div class="hd-block">
+    <span class="hd-eyebrow">Para além da autopercepção</span>
+    <div class="hd-title">Uma camada a mais <em>no seu diagnóstico</em></div>
+    <p class="hd-body">
+      Parte da nossa metodologia utiliza o <strong>Desenho Humano</strong> como ferramenta de leitura do perfil comunicativo. Ele nos permite ir além do que você acredita sobre si mesma e identificar padrões de expressão e de tomada de decisão que muitas vezes não são visíveis na autopercepção. Os dados de nascimento que você preencheu acima são tudo que precisamos. Não é necessário que você conheça ou acredite no sistema para que ele seja útil aqui.
+    </p>
+  </div>
+
+  <!-- EIXO I: DIAGNÓSTICO -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">I</span>
+      <span class="section-title">Onde você está</span>
+    </div>
+    <p class="section-sub">Seu momento profissional real, sem filtro e sem julgamento.</p>
+    <div class="section-line"></div>
+
+    <div class="question">
+      <label class="question-label">Como você descreveria sua fase profissional hoje?</label>
+      <textarea class="input-light tall" placeholder="Fale livremente sobre o momento atual. O que está funcionando, o que pesa, como você se sente na sua carreira agora."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Como está sua agenda atualmente?</label>
+      <div class="radio-group">
+        <label class="radio-opt">
+          <input type="radio" name="agenda">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Cheia. Preciso de tempo, valorização e seleção de pacientes.</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="agenda">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Parcialmente preenchida. Preciso de mais qualificação e consistência.</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="agenda">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Com muitos horários vagos. Preciso de volume e visibilidade.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Em uma frase: como você se apresenta profissionalmente hoje?</label>
+      <span class="question-hint">Escreva exatamente como você diria para alguém que acabou de conhecer.</span>
+      <input class="input-light" type="text" placeholder="Sou...">
+    </div>
+
+    <div class="question">
+      <label class="question-label">Quem você atende hoje e quem você gostaria de atender mais?</label>
+      <textarea class="input-light" placeholder="Descreva seu público atual e o que você gostaria de mudar ou aprofundar."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Se você continuar fazendo exatamente o que faz hoje, onde você estará profissionalmente daqui a um ano?</label>
+      <textarea class="input-light" placeholder="Seja honesta. Essa resposta é só sua."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">O que você sente que precisa de mais clareza hoje? Pode marcar mais de uma opção.</label>
+      <div class="check-group">
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Meu posicionamento. Não sei definir quem sou profissionalmente.</span>
+        </label>
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Meu público. Não sei exatamente para quem estou falando.</span>
+        </label>
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Minha comunicação. Sei o que faço, mas não sei como mostrar.</span>
+        </label>
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Meus próximos passos. Não sei por onde começar.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label class="question-label">O que você já tentou fazer para crescer profissionalmente? O que funcionou e o que não foi adiante?</label>
+      <textarea class="input-light tall" placeholder="Estratégias, cursos, tentativas de comunicação, qualquer coisa que você experimentou..."></textarea>
+    </div>
+
+  </div>
+
+  <!-- EIXO II: SIMBÓLICO -->
+  <div class="dark-wrap">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">II</span>
+        <span class="section-title">O que a visibilidade representa para você</span>
+      </div>
+      <p class="section-sub">As travas invisíveis que nenhuma estratégia de conteúdo resolve sozinha.</p>
+      <div class="section-line"></div>
+
+      <div class="question">
+        <label class="question-label">Ao imaginar sua marca ganhando visibilidade real, o que você sente que teria que abrir mão?</label>
+        <span class="question-hint">Privacidade, descanso, rigor técnico, tempo com a família. Seja o que for, não censure.</span>
+        <textarea class="input-light tall" placeholder="O que aparece quando você imagina esse cenário..."></textarea>
+      </div>
+
+      <div class="question">
+        <label class="question-label">Qual é o seu maior receio ao se expor mais profissionalmente? Pode marcar mais de uma.</label>
+        <div class="check-group">
+          <label class="check-opt">
+            <input type="checkbox">
+            <span class="check-box"></span>
+            <span class="opt-text">Julgamento de colegas e pares da área</span>
+          </label>
+          <label class="check-opt">
+            <input type="checkbox">
+            <span class="check-box"></span>
+            <span class="opt-text">Parecer vendedora ou superficial</span>
+          </label>
+          <label class="check-opt">
+            <input type="checkbox">
+            <span class="check-box"></span>
+            <span class="opt-text">Não estar pronta ainda. A sensação de que falta algo.</span>
+          </label>
+          <label class="check-opt">
+            <input type="checkbox">
+            <span class="check-box"></span>
+            <span class="opt-text">Não saber o que dizer ou como dizer</span>
+          </label>
+          <label class="check-opt">
+            <input type="checkbox">
+            <span class="check-box"></span>
+            <span class="opt-text">Perder a privacidade ou misturar vida pessoal e profissional</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="question-label">Você sente que trava mais por conta de...</label>
+        <div class="radio-group">
+          <label class="radio-opt">
+            <input type="radio" name="trava">
+            <span class="radio-dot"></span>
+            <span class="opt-text">Excesso de pensamento. Fico analisando demais antes de agir.</span>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="trava">
+            <span class="radio-dot"></span>
+            <span class="opt-text">Medo. Sei o que fazer mas algo me paralisa.</span>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="trava">
+            <span class="radio-dot"></span>
+            <span class="opt-text">Falta de clareza. Não sei o que fazer, então não faço nada.</span>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="trava">
+            <span class="radio-dot"></span>
+            <span class="opt-text">Perfeccionismo. Só publico quando está perfeito, e nunca está.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="question-label">Existe algo que você sabe que deveria fazer para crescer, mas não faz? O quê?</label>
+        <textarea class="input-light" placeholder="Não julgue a resposta. Escreva o primeiro pensamento que veio."></textarea>
+      </div>
+
+      <div class="question">
+        <label class="question-label">O que você definitivamente não quer repetir na sua trajetória profissional?</label>
+        <textarea class="input-light" placeholder="Uma situação, um padrão, uma sensação que você não quer mais carregar."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EIXO III: COMUNICAÇÃO E MARCA -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">III</span>
+      <span class="section-title">Como você se comunica e quer ser vista</span>
+    </div>
+    <p class="section-sub">Seu perfil comunicativo natural e o universo de marca que já existe em você.</p>
+    <div class="section-line"></div>
+
+    <div class="question">
+      <label class="question-label">Você se comunica melhor...</label>
+      <div class="radio-group">
+        <label class="radio-opt">
+          <input type="radio" name="com_modo">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Falando. Vídeos, áudios, ao vivo, conversas.</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="com_modo">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Escrevendo. Textos, legendas, artigos, newsletters.</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="com_modo">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Ensinando. Explicando processos, sendo didática, passo a passo.</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="com_modo">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Ouvindo. Diagnósticos, presença atenta, consultoria individual.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Você já tem alguma presença digital? Se sim, o que você publica hoje?</label>
+      <textarea class="input-light" placeholder="Pode ser no Instagram, WhatsApp, LinkedIn ou qualquer canal. Ou dizer que ainda não tem."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">O que mais te impede de produzir conteúdo hoje?</label>
+      <textarea class="input-light" placeholder="Seja específica. Tempo, insegurança, não saber o que dizer, medo de julgamento..."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Você já tentou se comunicar de uma forma que não parecia você? Como foi essa experiência?</label>
+      <textarea class="input-light tall" placeholder="Uma estratégia que você seguiu, um tom que não era seu, algo que abandonou porque parecia forçado..."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Você funciona melhor...</label>
+      <div class="radio-group">
+        <label class="radio-opt">
+          <input type="radio" name="ritmo">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Com rotina estruturada. Sei o que fazer em cada dia.</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="ritmo">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Com flexibilidade. Crio quando me sinto com energia para isso.</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="ritmo">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Em blocos concentrados. Prefiro criar muito de uma vez.</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="ritmo">
+          <span class="radio-dot"></span>
+          <span class="opt-text">Ainda não tenho um padrão claro.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Como você acha que é vista profissionalmente hoje pelas pessoas ao seu redor?</label>
+      <span class="question-hint">Colegas, pacientes, pessoas que te indicam. O que você acredita que elas diriam sobre você.</span>
+      <textarea class="input-light" placeholder="O que você imagina que falam quando te indicam ou descrevem para alguém..."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Como você quer ser vista? O que você gostaria que as pessoas sentissem e dissessem ao te encontrar profissionalmente?</label>
+      <span class="question-hint">Não precisa ser perfeito nem definitivo. Escreva o que ressoa verdadeiro agora.</span>
+      <textarea class="input-light tall" placeholder="Quero que as pessoas sintam que..."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Se sua marca fosse um ambiente físico, como ele seria?</label>
+      <span class="question-hint">Materiais, luz, atmosfera, temperatura. Pode ser um lugar que já existe ou um que você imagina.</span>
+      <textarea class="input-light" placeholder="Ex: um consultório com muita luz natural, livros empilhados e silêncio. Ou um café aconchegante onde as conversas se misturam..."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Cite até três referências, pessoas, marcas ou perfis, cuja comunicação você admira. O que te atrai em cada uma?</label>
+      <span class="question-hint">Não precisa ser da sua área.</span>
+      <textarea class="input-light tall" placeholder="Referência 1 e o que me atrai nela...&#10;Referência 2 e o que me atrai nela...&#10;Referência 3 e o que me atrai nela..."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Você quer ser reconhecida principalmente por... Pode marcar mais de uma.</label>
+      <div class="check-group">
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Sua excelência técnica e os resultados que entrega</span>
+        </label>
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Sua personalidade e visão de mundo única</span>
+        </label>
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Seu jeito de explicar e tornar o complexo acessível</span>
+        </label>
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Seu acolhimento e a forma como as pessoas se sentem com você</span>
+        </label>
+        <label class="check-opt">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="opt-text">Sua autoridade como referência no nicho</span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EIXO IV: ENCERRAMENTO -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">IV</span>
+      <span class="section-title">Para encerrar</span>
+    </div>
+    <div class="section-line"></div>
+
+    <div class="question">
+      <label class="question-label">Se você pudesse mudar apenas uma coisa na sua carreira agora, o que seria?</label>
+      <textarea class="input-light" placeholder="A primeira coisa que veio à cabeça."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">O que você espera construir ao longo deste programa?</label>
+      <textarea class="input-light" placeholder="Pode ser concreto ou uma sensação. Os dois têm valor aqui."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Em uma palavra: como você quer se sentir ao final deste processo?</label>
+      <input class="input-light" type="text" placeholder="Uma palavra só.">
+    </div>
+
+  </div>
+
+  <!-- ENCERRAMENTO -->
+  <div class="closing">
+    <p>Obrigada por trazer isso com cuidado e sinceridade.<br>O que você escreveu aqui é a matéria-prima do que vamos construir juntas.</p>
+    <button class="submit-btn">Enviar meu briefing</button>
+    <span class="submit-note">Prazo de envio: até 18 de abril · Programa exclusivo Neurodesenvolvendo</span>
+  </div>
+
+</div>
+</body>
+</html>
